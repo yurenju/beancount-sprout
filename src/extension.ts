@@ -38,9 +38,17 @@ export function activate(context: vscode.ExtensionContext): void {
   // Refresh accounts on activation
   completionProvider.refreshWorkspace();
 
-  // Refresh accounts when a beancount file is saved
+  // Refresh accounts when a beancount file is saved or opened
   context.subscriptions.push(
     vscode.workspace.onDidSaveTextDocument((document) => {
+      if (document.languageId === "beancount") {
+        completionProvider.refresh(document.uri);
+      }
+    })
+  );
+
+  context.subscriptions.push(
+    vscode.workspace.onDidOpenTextDocument((document) => {
       if (document.languageId === "beancount") {
         completionProvider.refresh(document.uri);
       }

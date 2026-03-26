@@ -10,6 +10,11 @@ export class CompletionProvider implements vscode.CompletionItemProvider {
     document: vscode.TextDocument,
     position: vscode.Position
   ): vscode.CompletionItem[] {
+    // Lazy scan: if no accounts loaded yet, scan the current file
+    if (this.accounts.length === 0) {
+      this.refresh(document.uri);
+    }
+
     return this.accounts.map((account) => {
       const item = new vscode.CompletionItem(
         account.name,
