@@ -33,23 +33,23 @@ export class CompletionProvider implements vscode.CompletionItemProvider {
     }));
   }
 
-  refreshWorkspace(): void {
+  async refreshWorkspace(): Promise<void> {
     const allAccounts = new Map<string, boolean>();
     const visited = new Set<string>();
 
     if (vscode.workspace.workspaceFolders) {
       for (const folder of vscode.workspace.workspaceFolders) {
         const pattern = new vscode.RelativePattern(folder, "**/*.{bean,beancount}");
-        vscode.workspace.findFiles(pattern).then((uris) => {
-          for (const uri of uris) {
-            this.scanFile(uri.fsPath, visited, allAccounts);
-          }
-          this.accounts = Array.from(allAccounts.entries()).map(
-            ([name, open]) => ({ name, open })
-          );
-        });
+        const uris = await vscode.workspace.findFiles(pattern);
+        for (const uri of uris) {
+          this.scanFile(uri.fsPath, visited, allAccounts);
+        }
       }
     }
+
+    this.accounts = Array.from(allAccounts.entries()).map(
+      ([name, open]) => ({ name, open })
+    );
   }
 
   private scanFile(

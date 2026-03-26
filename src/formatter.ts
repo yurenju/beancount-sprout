@@ -55,6 +55,7 @@ const WIDE_CHARS = [
 ];
 
 function computeMostFrequent(iterable: Array<number>): number {
+  if (iterable.length === 0) return 0;
   const frequencies = iterable.reduce<Map<string, number>>((prev, current) => {
     const key = current.toString();
     const count = prev.get(key);
@@ -142,7 +143,7 @@ function alignBeancount(
   const commaApplied = doInsertCommas ? applyCommas(matchPairs) : matchPairs;
   const normMatchPairs = normalizeIndentWhitespace(commaApplied);
 
-  if (separatorColumn) {
+  if (separatorColumn != null) {
     let output = "";
     for (const { prefix, number, rest } of normMatchPairs) {
       if (!number) {
