@@ -25,7 +25,7 @@
     "grammars": [
       {
         "language": "beancount",
-        "scopeName": "source.beancount",
+        "scopeName": "text.beancount",
         "path": "./syntaxes/beancount.tmLanguage"
       }
     ],
